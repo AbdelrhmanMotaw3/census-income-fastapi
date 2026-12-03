@@ -1,0 +1,10 @@
+/.env*
+/.venv/
+/data/
+/screenshots/
+/tests/
+/Info.docx
+/~$Info.docx
+/Instructions.txt
+/Project Overview.txt
+/Rubric.txt
