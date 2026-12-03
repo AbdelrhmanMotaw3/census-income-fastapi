@@ -8,3 +8,6 @@
 /Instructions.txt
 /Project Overview.txt
 /Rubric.txt
+
+# Use requirements.txt for the hosted dependency install.
+/pyproject.toml
