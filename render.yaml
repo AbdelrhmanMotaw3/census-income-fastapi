@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: census-income-fastapi
+    name: abdelrhmanmotaw3-census-fastapi
     runtime: python
     plan: free
     branch: main
