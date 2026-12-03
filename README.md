@@ -2,6 +2,8 @@
 
 This Udacity project trains a classifier to predict whether annual income is `<=50K` or `>50K` from 14 census attributes. It serves the trained model with FastAPI and runs tests and lint in GitHub Actions.
 
+[Live API](https://census-income-fastapi.vercel.app/) · [Live Swagger docs](https://census-income-fastapi.vercel.app/docs)
+
 [GitHub repository](https://github.com/AbdelrhmanMotaw3/census-income-fastapi) · [CI runs](https://github.com/AbdelrhmanMotaw3/census-income-fastapi/actions/workflows/ci.yml)
 
 ## Run locally
@@ -35,17 +37,19 @@ Retraining is optional for inference. The training command regenerates the model
 
 1. Create or select a Vercel **Hobby** project. To create an empty project from this checkout, sign in with the [Vercel CLI](https://vercel.com/docs/cli), then run `vercel link`. Select your Hobby team and create `census-income-fastapi` when prompted.
 2. Set the GitHub Actions repository variables `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` to `orgId` and `projectId` from the local `.vercel/project.json`.
-3. Create a Vercel access token scoped to the project owner's Hobby team and store it as the `VERCEL_TOKEN` GitHub Actions secret.
+3. Create a Vercel access token for this project or its Hobby team and store it as the `VERCEL_TOKEN` GitHub Actions secret.
 4. In GitHub Actions, run **CI** on `main`. Future updates to protected `main` deploy automatically after both checks pass.
 
 Run the live POST script with the public production URL shown in the Vercel project.
 
 ```sh
-python live_api.py https://your-project.vercel.app
+python live_api.py https://census-income-fastapi.vercel.app
 ```
 
 ## Submission evidence
 
 - [Swagger request example](screenshots/example.png)
 - [Successful GitHub Actions runs](https://github.com/AbdelrhmanMotaw3/census-income-fastapi/actions/workflows/ci.yml)
-- The deployment screenshot and live GET and POST screenshots are captured after the Vercel production deployment is live.
+- [Live browser GET](screenshots/live_get.png)
+- [Live prediction script output](screenshots/live_post.png)
+- The continuous deployment screenshot is captured after the GitHub Actions deployment job succeeds.
