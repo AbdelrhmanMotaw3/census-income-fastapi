@@ -1,0 +1,18 @@
+Holdout metrics by education (positive class: >50K)
+   education  support  positive_support  precision  recall     f1
+        10th      204                15     1.0000  0.1333 0.2353
+        11th      244                11     1.0000  0.3636 0.5333
+        12th       79                 4     1.0000  0.2500 0.4000
+     1st-4th       28                 2     1.0000  0.5000 0.6667
+     5th-6th       51                 0     0.0000  0.0000 0.0000
+     7th-8th      120                 5     0.0000  0.0000 0.0000
+         9th      106                 7     1.0000  0.1429 0.2500
+  Assoc-acdm      191                55     0.9643  0.4909 0.6506
+   Assoc-voc      274                85     0.8500  0.4000 0.5440
+   Bachelors     1096               437     0.7436  0.8627 0.7987
+   Doctorate       84                63     0.9016  0.8730 0.8871
+     HS-grad     2120               339     0.8901  0.2389 0.3767
+     Masters      318               182     0.8402  0.8956 0.8670
+   Preschool        9                 0     0.0000  0.0000 0.0000
+ Prof-school      114                83     0.8065  0.9036 0.8523
+Some-college     1475               280     0.7234  0.3643 0.4846

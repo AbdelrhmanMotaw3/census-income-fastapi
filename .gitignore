@@ -189,3 +189,9 @@ screenshots/*.jpeg
 *.pem
 secrets.json
 config.ini
+# Local Udacity assignment materials
+/Info.docx
+/~$Info.docx
+/Instructions.txt
+/Project Overview.txt
+/Rubric.txt

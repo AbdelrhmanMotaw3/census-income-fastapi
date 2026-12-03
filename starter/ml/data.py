@@ -2,8 +2,20 @@ import numpy as np
 from sklearn.preprocessing import LabelBinarizer, OneHotEncoder
 
 
+CAT_FEATURES = (
+    "workclass", "education", "marital-status", "occupation",
+    "relationship", "race", "sex", "native-country",
+)
+FEATURE_COLUMNS = (
+    "age", "workclass", "fnlgt", "education", "education-num",
+    "marital-status", "occupation", "relationship", "race", "sex",
+    "capital-gain", "capital-loss", "hours-per-week", "native-country",
+)
+LABEL = "salary"
+
+
 def process_data(
-    X, categorical_features=[], label=None, training=True,
+    X, categorical_features=(), label=None, training=True,
     encoder=None, lb=None
 ):
     """ Process the data used in the machine learning pipeline.
@@ -21,7 +33,7 @@ def process_data(
         Dataframe containing the features and label. Columns in
         `categorical_features`
     categorical_features: list[str]
-        List containing the names of the categorical features (default=[])
+        Names of the categorical features (no categorical features by default).
     label : str
         Name of the label column in `X`. If None, then an empty array will be
         returned for y (default=None)
@@ -46,27 +58,21 @@ def process_data(
         binarizer passed in.
     """
 
+    y = np.array([], dtype=int)
     if label is not None:
-        y = X[label]
-        X = X.drop([label], axis=1)
-    else:
-        y = np.array([])
+        if training:
+            lb = LabelBinarizer().fit(X[label])
+        y = lb.transform(X[label]).ravel()
+        X = X.drop(columns=label)
 
-    X_categorical = X[categorical_features].values
-    X_continuous = X.drop(categorical_features, axis=1)
+    categorical_features = list(categorical_features)
+    numeric = X.drop(columns=categorical_features).to_numpy()
+    if not categorical_features:
+        return numeric, y, encoder, lb
 
-    if training is True:
+    categorical = X[categorical_features]
+    if training:
         encoder = OneHotEncoder(sparse_output=False, handle_unknown="ignore")
-        lb = LabelBinarizer()
-        X_categorical = encoder.fit_transform(X_categorical)
-        y = lb.fit_transform(y.values).ravel()
-    else:
-        X_categorical = encoder.transform(X_categorical)
-        try:
-            y = lb.transform(y.values).ravel()
-        # Catch the case where y is None because we're doing inference.
-        except AttributeError:
-            pass
-
-    X = np.concatenate([X_continuous, X_categorical], axis=1)
-    return X, y, encoder, lb
+        encoder.fit(categorical)
+    features = np.concatenate([numeric, encoder.transform(categorical)], axis=1)
+    return features, y, encoder, lb
