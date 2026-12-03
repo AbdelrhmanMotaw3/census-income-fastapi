@@ -52,4 +52,4 @@ python live_api.py https://census-income-fastapi.vercel.app
 - [Successful GitHub Actions runs](https://github.com/AbdelrhmanMotaw3/census-income-fastapi/actions/workflows/ci.yml)
 - [Live browser GET](screenshots/live_get.png)
 - [Live prediction script output](screenshots/live_post.png)
-- The continuous deployment screenshot is captured after the GitHub Actions deployment job succeeds.
+- [Continuous deployment screenshot](screenshots/continuous_deployment.png) and [successful Vercel deployment run](https://github.com/AbdelrhmanMotaw3/census-income-fastapi/actions/runs/47181861494)
