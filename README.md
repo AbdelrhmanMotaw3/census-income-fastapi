@@ -29,18 +29,23 @@ Retraining is optional for inference. The training command regenerates the model
 
 ## Continuous integration and deployment
 
-[GitHub Actions](.github/workflows/ci.yml) runs `pytest` and `flake8` on pushes and pull requests targeting `main`. The required check for branch protection is named `pytest and flake8`.
+[GitHub Actions](.github/workflows/ci.yml) runs `pytest` and `flake8` on pushes and pull requests targeting `main`. Branch protection requires the check named `pytest and flake8`. The Vercel deployment job runs only after that check succeeds for the current protected `main` commit. [Vercel configuration](vercel.json) bundles the fitted model, selects the FastAPI framework, and disables Vercel's direct Git-triggered deployments so GitHub Actions controls production releases.
 
-[The Render Blueprint](render.yaml) defines a free Python web service linked to `main`, with auto-deploy set to **After CI Checks Pass**. Connect the GitHub repository as a Render Blueprint after the first successful run on protected `main`. Render's GitHub integration handles repository access and deployment.
+### One-time Vercel setup
 
-Run the live POST script with the service's deployed URL.
+1. Create or select a Vercel **Hobby** project. To create an empty project from this checkout, sign in with the [Vercel CLI](https://vercel.com/docs/cli), then run `vercel link`. Select your Hobby team and create `census-income-fastapi` when prompted.
+2. Set the GitHub Actions repository variables `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` to `orgId` and `projectId` from the local `.vercel/project.json`.
+3. Create a Vercel access token scoped to the project owner's Hobby team and store it as the `VERCEL_TOKEN` GitHub Actions secret.
+4. In GitHub Actions, run **CI** on `main`. Future updates to protected `main` deploy automatically after both checks pass.
+
+Run the live POST script with the public production URL shown in the Vercel project.
 
 ```sh
-python live_api.py https://your-service.onrender.com
+python live_api.py https://your-project.vercel.app
 ```
 
 ## Submission evidence
 
 - [Swagger request example](screenshots/example.png)
 - [Successful GitHub Actions runs](https://github.com/AbdelrhmanMotaw3/census-income-fastapi/actions/workflows/ci.yml)
-- The deployment screenshot and live GET and POST screenshots are captured after the Render service is online.
+- The deployment screenshot and live GET and POST screenshots are captured after the Vercel production deployment is live.

@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -25,3 +26,41 @@ jobs:
       - run: python -m pip install -e .
       - run: python -m pytest
       - run: python -m flake8
+
+  deploy:
+    name: Deploy to Vercel
+    needs: checks
+    if: >-
+      github.ref == 'refs/heads/main' && github.ref_protected &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      vars.VERCEL_PROJECT_ID != '' && vars.VERCEL_ORG_ID != ''
+    runs-on: ubuntu-24.04
+    environment: production
+    concurrency:
+      group: vercel-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Deploy the tested main commit
+        env:
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TELEMETRY_DISABLED: "1"
+        run: |
+          if [[ -z "$VERCEL_TOKEN" ]]; then
+            echo "::error::Set the VERCEL_TOKEN Actions secret before deploying."
+            exit 1
+          fi
+          latest="$(git ls-remote origin refs/heads/main | cut -f1)"
+          if [[ "$latest" != "$GITHUB_SHA" ]]; then
+            echo "::error::This tested commit is no longer the tip of main."
+            exit 1
+          fi
+          npm exec --yes --package=vercel@68.3.0 -- \
+            vercel deploy --prod --yes --token "$VERCEL_TOKEN"
