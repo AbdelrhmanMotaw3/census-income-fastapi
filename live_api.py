@@ -1,6 +1,6 @@
 import argparse
 
-import requests
+import truststore
 
 
 def main() -> None:
@@ -9,6 +9,9 @@ def main() -> None:
     )
     parser.add_argument("base_url", help="Base URL of the deployed API")
     args = parser.parse_args()
+
+    truststore.inject_into_ssl()
+    import requests
 
     payload = {
         "age": 52,
